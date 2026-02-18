@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruqluq Ventures | Luxury Perfumes & Quality Foodstuff</title>
+    <meta name="description"
+        content="Ruqluq Ventures specialized in high-end perfume sales and quality-driven foodstuff wholesale. Experience corporate excellence and luxury combined.">
+    <meta name="keywords"
+        content="Ruqluq Ventures, Luxury Perfumes, Foodstuff Sales, Corporate Metal, Quality Grains, Premium Fragrance, Nigeria Business">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --color-amber: #B87333;
+            --color-gold: #D4AF37;
+            --color-gold-light: #F1D592;
+            --color-charcoal: #1A1A1B;
+            --color-charcoal-light: #2A2A2B;
+            --color-white: #FFFFFF;
+            --color-silver: #E0E0E0;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-heading: 'Georgia', serif;
+            --space-lg: 80px;
+            --space-md: 40px;
+            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-charcoal);
+            color: var(--color-white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            background: rgba(26, 26, 27, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--color-white);
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name span:first-child {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: var(--color-gold);
+        }
+
+        .brand-name span:last-child {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--color-silver);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-white);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--color-gold);
+        }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(26, 26, 27, 0.7), rgba(26, 26, 27, 0.7)), url('luxury-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--color-gold-light);
+            font-weight: 700;
+        }
+
+        .hero-top-label {
+            letter-spacing: 5px;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--color-silver);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .dual-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-gold {
+            background: var(--color-gold);
+            color: var(--color-charcoal);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        section {
+            padding: var(--space-lg) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-gold-light);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--color-silver);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(42, 42, 43, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.05));
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-white);
+        }
+
+        .card p {
+            color: var(--color-silver);
+        }
+
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .split-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10%;
+            position: relative;
+        }
+
+        .perfume-vibe {
+            background: linear-gradient(rgba(184, 115, 51, 0.3), rgba(26, 26, 27, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .food-vibe {
+            background: linear-gradient(rgba(26, 26, 27, 0.95), rgba(184, 115, 51, 0.2)),
+                url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h1v1H1V1zm2 2h1v1H3V3zm2 2h1v1H5V5zm2 2h1v1H7V7zm2 2h1v1H9V9zm2 2h1v1h-1v-1zm2 2h1v1h-1v-1zm2 2h1v1h-1v-1zm2 2h1v1h-1v-1zM11 1h1v1h-1V1zm2 2h1v1h-1V3zm2 2h1v1h-1V5zm2 2h1v1h-1V7zm-2 2h1v1h-1V9zm-2 2h1v1h-1v-1zm-2 2h1v1h-1v-1zm-2 2h1v1h-1v-1zm-2 2h1v1h-1v-1z' fill='%23b87333' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        footer {
+            padding: 60px 0;
+            background: #0d0d0e;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+
+        .footer-logo {
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            color: var(--color-silver);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Contact & Form Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: var(--space-md);
+            margin-top: 30px;
+        }
+
+        .contact-info-list {
+            list-style: none;
+        }
+
+        .contact-info-list li {
+            margin-bottom: 30px;
+        }
+
+        .contact-info-list h4 {
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-form-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            color: var(--color-silver);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: white;
+            border-radius: 4px;
+            font-family: var(--font-main);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-gold);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--color-gold);
+            color: var(--color-charcoal);
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-gold-light);
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .split-section {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <img src="ruqluq_logo.png" alt="Ruqluq Ventures Logo" class="logo-img">
+                <div class="brand-name">
+                    <span>RUQLUQ</span>
+                    <span>VENTURES</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#fragrance">Fragrances</a></li>
+                    <li><a href="#foodstuff">Foodstuff</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="hero-top-label">Established Excellence</p>
+            <h1>Defining Luxury. Delivering Quality.</h1>
+            <p class="hero-desc">Ruqluq Ventures bridge the gap between world-class fragrances and premium nutritional
+                essentials. We provide the finer things in life, delivered with corporate integrity.</p>
+            <div class="dual-cta">
+                <a href="#fragrance" class="btn btn-gold">Perfumes</a>
+                <a href="#foodstuff" class="btn btn-outline">Foodstuff</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="split-section" id="about">
+        <div class="split-box perfume-vibe">
+            <h2 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-gold-light);">The Essence
+                of Class</h2>
+            <p>Our perfume collection is curated for the bold, the warm, and the sophisticated. Each scent is a
+                statement of luxury and personal brand.</p>
+        </div>
+        <div class="split-box food-vibe">
+            <h2 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-gold-light);">The
+                Foundation of Life</h2>
+            <p>Quality-driven and stockable foodstuff solutions for those who value premium nourishment without
+                compromise.</p>
+        </div>
+    </div>
+
+    <section id="fragrance">
+        <div class="container">
+            <div class="section-title">
+                <p>Curated Collection</p>
+                <h2>Luxury Fragrances</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">✨</span>
+                    <h3>Premium Ouds</h3>
+                    <p>Deep, woody, and intensely long-lasting fragrances for the discerning professional.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🔱</span>
+                    <h3>Signature Scents</h3>
+                    <p>Exclusive floral and spice blends that define your presence in any corporate setting.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🏺</span>
+                    <h3>Designer Oils</h3>
+                    <p>Concentrated luxury in every drop, designed for those who appreciate the finer notes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="foodstuff" style="background-color: var(--color-charcoal-light);">
+        <div class="container">
+            <div class="section-title">
+                <p>Bulk & Quality Focus</p>
+                <h2>Premium Foodstuff</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">🌾</span>
+                    <h3>Essential Grains</h3>
+                    <p>Highly stockable, top-tier grains sourced from the world's most reliable producers.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🫒</span>
+                    <h3>Pure Extracts</h3>
+                    <p>Industrial grade oils and seasonings that transform every meal into a quality experience.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📦</span>
+                    <h3>Wholesale Staples</h3>
+                    <p>Quality-driven food solutions for retail and large-scale corporate supply.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile"
+        style="background: linear-gradient(rgba(26,26,27,0.9), rgba(26,26,27,0.9)), url('corporate-bg.jpg'); background-size: cover;">
+        <div class="container">
+            <div class="section-title">
+                <p>Corporate Excellence</p>
+                <h2>Brand Profile</h2>
+            </div>
+            <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <h3 style="color: var(--color-gold); margin-bottom: 20px;">Our Vision</h3>
+                    <p>To be the premier multi-sector retail group in the region, recognized for merging luxury
+                        aesthetics with essential quality. We aim to elevate the lifestyle of our clients through every
+                        scent and every meal.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--color-gold); margin-bottom: 20px;">Our Mission</h3>
+                    <p>Delivering professionalism and "Classy" service in the sales of luxury perfumes and quality
+                        foodstuff. We are committed to integrity, stock availability, and creating a "Giving" brand
+                        experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <p>Get in Touch</p>
+                <h2>Connect With Us</h2>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <ul class="contact-info-list">
+                        <li>
+                            <h4>Headquarters</h4>
+                            <p>Prince Adeniyi Adeyemi housing scheme, Oke Medina, Oyo, Oyo state.</p>
+                        </li>
+                        <li>
+                            <h4>Direct WhatsApp</h4>
+                            <p>09044241719</p>
+                        </li>
+                        <li>
+                            <h4>Email Inquiry</h4>
+                            <p>ruqluqventures@gmail.com</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-form-box">
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="E.g. Lawal Luqman" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">Interested In</label>
+                            <select id="interest"
+                                style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(212, 175, 55, 0.2); color: white; border-radius: 4px;">
+                                <option value="Perfume">Luxury Perfumes</option>
+                                <option value="Foodstuff">Quality Foodstuff</option>
+                                <option value="Both">Both Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="4" placeholder="How can we help you today?"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">Send Professional Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/2349044241719" class="whatsapp-float" target="_blank" title="Chat with Ruqluq Ventures">
+        <svg style="width:30px;height:30px" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12.04 2C6.5 2 2 6.5 2 12.04C2 13.81 2.46 15.5 3.33 17L2.05 21.78L7 20.45C8.41 21.23 10.15 21.75 12.04 21.75C17.58 21.75 22.08 17.25 22.08 11.71C22.08 6.17 17.58 2 12.04 2M12.04 20.15C10.32 20.15 8.78 19.68 7.45 18.81L7.15 18.61L4.2 19.38L4.97 16.5L4.75 16.14C3.82 14.65 3.33 13.06 3.33 11.41C3.33 6.6 7.24 2.69 12.04 2.69C16.84 2.69 20.75 6.6 20.75 11.41C20.75 16.22 16.84 20.15 12.04 20.15M16.5 13.86C16.5 13.86 15.76 13.5 15.62 13.43C15.47 13.36 15.36 13.33 15.25 13.47C15.15 13.62 14.85 13.97 14.76 14.08C14.67 14.19 14.58 14.2 14.43 14.13C14.28 14.06 13.81 13.9 13.24 13.4C12.78 13 12.48 12.5 12.39 12.33C12.3 12.18 12.38 12.11 12.46 12.03C12.53 11.96 12.62 11.85 12.72 11.74C12.82 11.62 12.85 11.55 12.92 11.4C13 11.25 12.96 11.13 12.91 11.03C12.86 10.93 12.5 10.06 12.36 9.71C12.22 9.38 12.08 9.42 12 9.42C11.9 9.42 11.79 9.42 11.68 9.42C11.58 9.42 11.43 9.46 11.3 9.59C11.17 9.72 10.82 10.06 10.82 10.74C10.82 11.43 11.32 12.1 11.39 12.2C11.46 12.3 12.38 13.71 13.79 14.32C15.19 14.92 15.48 15 15.79 14.97C16.09 14.94 16.78 14.56 16.92 14.15C17.06 13.74 17.06 13.4 17.02 13.33C16.97 13.26 16.86 13.22 16.71 13.15" />
+        </svg>
+    </a>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <div class="brand-name">
+                    <span>RUQLUQ</span>
+                    <span>VENTURES</span>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 RUQLUQ VENTURES. Excellence in Luxury & Logistics.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- SUPABASE CONFIGURATION ---
+        // Replace with your project details from the Supabase Dashboard
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form Submission & WhatsApp Redirect
+        const inquiryForm = document.getElementById('inquiryForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        inquiryForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const interest = document.getElementById('interest').value;
+            const message = document.getElementById('message').value;
+
+            submitBtn.innerText = 'Transmitting...';
+            submitBtn.disabled = true;
+
+            // Prepare WhatsApp message
+            const whatsappText = `Hello Ruqluq Ventures, I am ${name}. I am interested in ${interest}. Message: ${message}`;
+            const whatsappUrl = `https://wa.me/2349044241719?text=${encodeURIComponent(whatsappText)}`;
+
+            try {
+                // Log to Supabase Cloud
+                const { error } = await supabase
+                    .from('inquiries')
+                    .insert([
+                        {
+                            full_name: name,
+                            interest: interest,
+                            message: message,
+                            whatsapp_link: whatsappUrl
+                        }
+                    ]);
+
+                if (error) throw error;
+                console.log('Inquiry logged to Supabase');
+
+            } catch (err) {
+                console.error('Logging failed:', err.message);
+                // We still redirect to WhatsApp even if logging fails so you don't lose the sale
+            } finally {
+                // Professional delay then redirect
+                setTimeout(() => {
+                    window.location.href = whatsappUrl;
+                    submitBtn.innerText = 'Professional Inquiry Sent';
+                }, 800);
+            }
+        });
+
+        console.log('Ruqluq Ventures: Cloud Integration Active');
+    </script>
+</body>
+
+</html>
