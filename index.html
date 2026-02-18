@@ -149,7 +149,28 @@
             text-transform: uppercase;
             font-size: 0.9rem;
             margin-bottom: 15px;
-            display: block;
+            display: inline-block;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-top-label::before,
+        .hero-top-label::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background: var(--color-gold);
+            opacity: 0.5;
+        }
+
+        .hero-top-label::before {
+            left: -40px;
+        }
+
+        .hero-top-label::after {
+            right: -40px;
         }
 
         .hero-desc {
@@ -157,6 +178,43 @@
             color: var(--color-silver);
             max-width: 750px;
             margin: 0 auto;
+        }
+
+        /* Premium Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-top-label,
+        .hero h1,
+        .hero-desc,
+        .dual-cta {
+            animation: fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+            opacity: 0;
+        }
+
+        .hero-top-label {
+            animation-delay: 0.1s;
+        }
+
+        .hero h1 {
+            animation-delay: 0.3s;
+        }
+
+        .hero-desc {
+            animation-delay: 0.5s;
+        }
+
+        .dual-cta {
+            animation-delay: 0.7s;
         }
 
         .dual-cta {
@@ -622,10 +680,10 @@
     <script>
         // --- SUPABASE CONFIGURATION ---
         // Replace with your project details from the Supabase Dashboard
-        const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
-        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+        const SUPABASE_URL = 'https://mntpkfhogluzehcvvgym.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1udHBrZmhvZ2x1emVoY3Z2Z3ltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0MjQ1ODUsImV4cCI6MjA4NzAwMDU4NX0.skn56pndDYDwVKJwwF5rDC61-cEvK8ZPrGI95u4-MFw';
 
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -657,7 +715,7 @@
 
             try {
                 // Log to Supabase Cloud
-                const { error } = await supabase
+                const { error } = await supabaseClient
                     .from('inquiries')
                     .insert([
                         {
